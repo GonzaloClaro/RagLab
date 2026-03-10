@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-gray-50 text-gray-900;
+  }
+}
+
+@layer components {
+  .chunk-highlight {
+    @apply rounded px-0.5 py-0.5 transition-colors duration-200;
+  }
+
+  .pipeline-step {
+    @apply flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-colors;
+  }
+
+  .pipeline-step.active {
+    @apply bg-primary-100 text-primary-700;
+  }
+
+  .pipeline-step.completed {
+    @apply text-green-700;
+  }
+
+  .info-panel {
+    @apply bg-blue-50 border border-blue-200 rounded-lg p-4;
+  }
+}

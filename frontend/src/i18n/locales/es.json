@@ -1,0 +1,603 @@
+{
+  "common": {
+    "loading": "Cargando...",
+    "error": "Error",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "delete": "Eliminar",
+    "process": "Procesar",
+    "search": "Buscar",
+    "noResults": "Sin resultados",
+    "noDocuments": "No hay documentos",
+    "uploadDocument": "Subir un documento",
+    "characters": "caracteres",
+    "document": "Documento",
+    "continue": "Continuar",
+    "actions": "Acciones",
+    "summary": "Resumen",
+    "before": "Antes",
+    "after": "Despues",
+    "notConfigured": "No configurado",
+    "textAvailable": "Texto disponible",
+    "noText": "Sin texto",
+    "hasChunks": "Tiene chunks",
+    "noChunks": "Sin chunks",
+    "score": "Score:",
+    "results": "resultados"
+  },
+  "sidebar": {
+    "title": "RAG Lab",
+    "subtitle": "Laboratorio Interactivo",
+    "nav": {
+      "dashboard": "Dashboard",
+      "documents": "Documentos",
+      "extraction": "Extraccion",
+      "preprocessing": "Preprocesamiento",
+      "chunking": "Chunking",
+      "metadata": "Metadata",
+      "indexing": "Indexacion",
+      "retrievalLab": "Retrieval Lab",
+      "chatQA": "Chat / QA"
+    },
+    "dividers": {
+      "pipelineRAG": "Pipeline RAG",
+      "query": "Consulta"
+    },
+    "footer": "v1.0 — Educativo"
+  },
+  "infoPanel": {
+    "educationalGuide": "Guia educativa",
+    "tabs": {
+      "concepts": "Conceptos clave",
+      "experiments": "Experimentos",
+      "observe": "Que observar"
+    },
+    "prosConsTitle": "Comparacion de opciones",
+    "pros": "Pros",
+    "cons": "Cons"
+  },
+  "dashboard": {
+    "title": "RAG Learning Lab",
+    "description": "Explora cada etapa del pipeline de Retrieval-Augmented Generation de forma interactiva. Sube documentos, procesa texto, genera chunks y experimenta con la busqueda semantica.",
+    "loading": "Cargando dashboard...",
+    "stats": {
+      "documents": "Documentos",
+      "withExtractedText": "Con texto extraido",
+      "withChunks": "Con chunks",
+      "activeProviders": "Proveedores activos"
+    },
+    "providers": {
+      "title": "Estado de proveedores",
+      "embeddings": "Embeddings",
+      "llm": "LLM",
+      "vectorStore": "Vector Store"
+    },
+    "pipeline": {
+      "title": "Pipeline RAG",
+      "description": "Cada etapa transforma los datos de una forma especifica. Haz clic en cualquier etapa para explorarla.",
+      "stages": {
+        "document": {
+          "label": "Documento",
+          "description": "Subir archivos PDF, TXT, MD o DOCX"
+        },
+        "extraction": {
+          "label": "Extraccion",
+          "description": "Extraer texto crudo del documento"
+        },
+        "preprocessing": {
+          "label": "Preprocesamiento",
+          "description": "Limpiar y normalizar el texto"
+        },
+        "chunking": {
+          "label": "Chunking",
+          "description": "Dividir texto en fragmentos"
+        },
+        "metadata": {
+          "label": "Metadatos",
+          "description": "Enriquecer chunks con metadatos"
+        },
+        "indexing": {
+          "label": "Indexado",
+          "description": "Generar embeddings e indexar"
+        },
+        "retrieval": {
+          "label": "Retrieval",
+          "description": "Buscar fragmentos relevantes"
+        },
+        "generation": {
+          "label": "Generacion",
+          "description": "Generar respuestas con LLM"
+        }
+      }
+    },
+    "quickActions": {
+      "uploadDocument": {
+        "title": "Subir documento",
+        "description": "Comienza subiendo un archivo para procesarlo"
+      },
+      "searchDocuments": {
+        "title": "Buscar en documentos",
+        "description": "Ejecuta busquedas semanticas sobre documentos indexados"
+      },
+      "chatRAG": {
+        "title": "Chat RAG",
+        "description": "Haz preguntas y genera respuestas con contexto"
+      }
+    }
+  },
+  "documents": {
+    "title": "Documentos",
+    "description": "Sube y gestiona los documentos que seran procesados a traves del pipeline RAG.",
+    "loading": "Cargando documentos...",
+    "upload": {
+      "dragOrClick": "Arrastra archivos aqui o haz clic para seleccionar",
+      "acceptedFormats": "Formatos aceptados: PDF, TXT, MD, DOCX",
+      "uploading": "Subiendo archivo..."
+    },
+    "errorLoading": "Error al cargar documentos: {{message}}",
+    "emptyState": {
+      "title": "No hay documentos",
+      "description": "Sube tu primer documento para comenzar"
+    },
+    "card": {
+      "characters": "caracteres",
+      "statusText": "Texto",
+      "statusProcessed": "Procesado",
+      "statusChunks": "Chunks",
+      "process": "Procesar",
+      "delete": "Eliminar"
+    }
+  },
+  "extraction": {
+    "selectDocument": {
+      "title": "Seleccionar documento",
+      "description": "Elige un documento para la etapa de {{stage}}.",
+      "noDocuments": "No hay documentos",
+      "uploadLink": "Subir un documento",
+      "characters": "caracteres",
+      "noText": "Sin texto",
+      "extracted": "Extraido"
+    },
+    "interface": {
+      "title": "Extraccion de texto",
+      "description": "Extrae y limpia el texto del documento: {{filename}}",
+      "continueToPreprocessing": "Continuar a Preprocesamiento",
+      "loadingDocument": "Cargando documento...",
+      "errorLoadingDocument": "No se pudo cargar el documento: {{message}}"
+    },
+    "options": {
+      "title": "Opciones de extraccion",
+      "cleanLineBreaks": {
+        "label": "Limpiar saltos de linea",
+        "description": "Reemplaza saltos de linea innecesarios dentro de parrafos"
+      },
+      "removeHeadersFooters": {
+        "label": "Remover encabezados/pies",
+        "description": "Detecta y elimina headers y footers repetidos"
+      },
+      "normalizeSpaces": {
+        "label": "Normalizar espacios",
+        "description": "Reduce espacios multiples a un solo espacio"
+      },
+      "mergeBrokenParagraphs": {
+        "label": "Unir parrafos rotos",
+        "description": "Combina lineas que pertenecen al mismo parrafo"
+      },
+      "detectHeadings": {
+        "label": "Detectar encabezados",
+        "description": "Identifica titulos y subtitulos en el texto"
+      }
+    },
+    "actions": {
+      "extract": "Extraer texto"
+    },
+    "results": {
+      "statsTitle": "Estadisticas de extraccion",
+      "rawTextTab": "Texto crudo",
+      "cleanTextTab": "Texto limpio",
+      "rawTextLabel": "Texto crudo ({{count}} caracteres)",
+      "cleanTextLabel": "Texto limpio ({{count}} caracteres)",
+      "previouslyExtracted": "Texto previamente extraido",
+      "previousCharacters": "{{count}} caracteres",
+      "previousTextLabel": "Texto extraido anteriormente",
+      "emptyTitle": "Sin resultados",
+      "emptyDescription": "Configura las opciones y presiona \"Extraer texto\""
+    },
+    "stats": {
+      "charCount": "Caracteres",
+      "wordCount": "Palabras",
+      "lineCount": "Lineas",
+      "paragraphCount": "Parrafos",
+      "pageCount": "Paginas",
+      "headingCount": "Encabezados",
+      "charsRemoved": "Chars eliminados",
+      "linesMerged": "Lineas unidas"
+    }
+  },
+  "preprocessing": {
+    "selectDocument": {
+      "title": "Seleccionar documento",
+      "description": "Elige un documento para preprocesar.",
+      "textAvailable": "Texto disponible",
+      "noText": "Sin texto",
+      "textReady": "Texto listo",
+      "processed": "Procesado"
+    },
+    "interface": {
+      "title": "Preprocesamiento",
+      "description": "Limpia y normaliza el texto del documento: {{filename}}",
+      "documentLabel": "Documento: {{filename}}",
+      "loadingDocument": "Cargando documento...",
+      "errorLoadingDocument": "No se pudo cargar el documento: {{message}}",
+      "noTextExtracted": {
+        "title": "Este documento no tiene texto extraido",
+        "description": "Primero debes extraer el texto del documento.",
+        "goToExtraction": "Ir a Extraccion"
+      }
+    },
+    "options": {
+      "title": "Opciones de preprocesamiento",
+      "lowercase": {
+        "label": "Convertir a minusculas",
+        "description": "Convierte todo el texto a minusculas para uniformidad"
+      },
+      "normalizeSpaces": {
+        "label": "Normalizar espacios",
+        "description": "Reduce espacios multiples y tabs a un solo espacio"
+      },
+      "removeEmptyLines": {
+        "label": "Eliminar lineas vacias",
+        "description": "Remueve lineas que contienen solo espacios en blanco"
+      },
+      "removeDuplicateLines": {
+        "label": "Eliminar lineas duplicadas",
+        "description": "Detecta y elimina lineas repetidas consecutivas"
+      },
+      "cleanSpecialChars": {
+        "label": "Limpiar caracteres especiales",
+        "description": "Remueve o normaliza caracteres no estandar"
+      },
+      "preserveHeadings": {
+        "label": "Preservar encabezados",
+        "description": "Mantiene los titulos y subtitulos detectados"
+      },
+      "segmentSections": {
+        "label": "Segmentar secciones",
+        "description": "Divide el texto en secciones logicas"
+      },
+      "detectTables": {
+        "label": "Detectar tablas",
+        "description": "Identifica y preserva estructuras tabulares"
+      },
+      "expandBullets": {
+        "label": "Expandir vinetas",
+        "description": "Convierte listas con vinetas a texto legible"
+      }
+    },
+    "actions": {
+      "apply": "Aplicar preprocesamiento"
+    },
+    "navigation": {
+      "extraction": "Extraccion",
+      "chunking": "Chunking"
+    },
+    "results": {
+      "title": "Resultado del preprocesamiento",
+      "charsBefore": "Caracteres antes",
+      "charsAfter": "Caracteres despues",
+      "difference": "Diferencia",
+      "reduction": "Reduccion",
+      "previouslyProcessed": "Texto previamente procesado",
+      "characters": "{{count}} caracteres",
+      "emptyTitle": "Sin resultados",
+      "emptyDescription": "Configura las opciones y presiona \"Aplicar preprocesamiento\""
+    }
+  },
+  "chunking": {
+    "selectDocument": {
+      "title": "Seleccionar documento",
+      "description": "Elige un documento para dividir en chunks.",
+      "textAvailable": "Texto disponible",
+      "noText": "Sin texto",
+      "hasChunks": "Tiene chunks"
+    },
+    "interface": {
+      "title": "Chunking",
+      "description": "Divide el texto en fragmentos manejables: {{filename}}",
+      "documentLabel": "Documento: {{filename}}",
+      "loadingDocument": "Cargando documento...",
+      "errorLoadingDocument": "No se pudo cargar el documento: {{message}}",
+      "noTextExtracted": {
+        "title": "Este documento no tiene texto extraido",
+        "description": "Primero debes extraer el texto del documento.",
+        "goToExtraction": "Ir a Extraccion"
+      }
+    },
+    "config": {
+      "title": "Configuracion de chunking",
+      "strategyLabel": "Estrategia",
+      "strategies": {
+        "fixedSize": "Tamano fijo",
+        "paragraph": "Por parrafos",
+        "heading": "Por encabezados",
+        "semantic": "Semantico"
+      },
+      "strategyDescriptions": {
+        "fixedSize": "Divide el texto en fragmentos de tamano uniforme. Simple y predecible, ideal para empezar.",
+        "paragraph": "Respeta los limites naturales de los parrafos. Mantiene la coherencia semantica del texto.",
+        "heading": "Divide el texto usando los encabezados como separadores. Ideal para documentos bien estructurados.",
+        "semantic": "Utiliza analisis semantico para encontrar los mejores puntos de corte. Mas lento pero mas inteligente."
+      },
+      "chunkSize": "Tamano de chunk",
+      "overlap": "Overlap (solapamiento)",
+      "preserveHeadings": {
+        "label": "Preservar encabezados",
+        "description": "Incluye el encabezado de seccion en cada chunk"
+      }
+    },
+    "actions": {
+      "generate": "Generar chunks"
+    },
+    "navigation": {
+      "preprocessing": "Preprocesamiento",
+      "metadata": "Metadatos"
+    },
+    "summary": {
+      "title": "Resumen",
+      "totalChunks": "Total chunks",
+      "avgSize": "Tamano promedio",
+      "min": "Minimo",
+      "max": "Maximo"
+    },
+    "tabs": {
+      "list": "Lista de chunks",
+      "overlay": "Texto con overlay",
+      "stats": "Estadisticas"
+    },
+    "emptyState": {
+      "title": "Sin resultados",
+      "description": "Configura la estrategia y los parametros, luego presiona \"Generar chunks\""
+    },
+    "overlay": {
+      "chunksLabel": "Chunks:",
+      "moreChunks": "+{{count}} mas",
+      "cannotGenerate": "No se puede generar la vista overlay",
+      "tooltip": "Chunk #{{index}} ({{length}} chars)"
+    },
+    "stats": {
+      "totalChunks": "Total chunks",
+      "avgSize": "Tamano promedio",
+      "median": "Mediana",
+      "min": "Minimo",
+      "max": "Maximo",
+      "stdDev": "Desv. estandar",
+      "sizeDistribution": "Distribucion de tamanos de chunks",
+      "sizeLabel": "Tamano (caracteres)",
+      "eachChunkSize": "Tamano de cada chunk"
+    },
+    "chunkList": {
+      "position": "Pos: {{start}}-{{end}}",
+      "page": "Pag. {{number}}"
+    }
+  },
+  "metadata": {
+    "selectDocument": {
+      "title": "Seleccionar documento",
+      "description": "Elige un documento para gestionar sus metadatos.",
+      "hasChunks": "Tiene chunks",
+      "noChunks": "Sin chunks"
+    },
+    "interface": {
+      "title": "Metadatos",
+      "descriptionManage": "Gestiona los metadatos de los chunks del documento.",
+      "descriptionEdit": "Revisa y edita los metadatos de cada chunk del documento.",
+      "loadingChunks": "Cargando chunks...",
+      "errorLoadingChunks": "No se pudieron cargar los chunks: {{message}}",
+      "noChunks": {
+        "title": "Este documento no tiene chunks",
+        "description": "Primero debes dividir el documento en chunks.",
+        "goToChunking": "Ir a Chunking"
+      }
+    },
+    "navigation": {
+      "chunking": "Chunking",
+      "indexing": "Indexacion"
+    },
+    "actions": {
+      "title": "Acciones",
+      "classifySensitivity": "Clasificar sensibilidad automatica",
+      "classificationSuccess": "Clasificacion completada exitosamente."
+    },
+    "summary": {
+      "title": "Resumen",
+      "totalChunks": "Total chunks",
+      "withCategory": "Con categoria",
+      "withTags": "Con tags",
+      "sensitivityDefined": "Sensibilidad definida"
+    },
+    "chunksTable": {
+      "title": "Chunks del documento ({{count}})"
+    },
+    "chunkRow": {
+      "index": "Indice: {{index}}",
+      "length": "Largo: {{length}} chars",
+      "heading": "Encabezado: {{heading}}",
+      "section": "Seccion: {{section}}",
+      "page": "Pag. {{number}}",
+      "tags": "{{count}} tag",
+      "tagsPlural": "{{count}} tags"
+    },
+    "editForm": {
+      "category": "Categoria",
+      "categoryPlaceholder": "Ej: introduccion, resumen, datos...",
+      "sensitivity": "Sensibilidad",
+      "tagsLabel": "Tags (separados por coma)",
+      "tagsPlaceholder": "Ej: importante, revision, tecnico",
+      "save": "Guardar",
+      "savedSuccess": "Guardado correctamente",
+      "errorSaving": "Error: {{message}}"
+    },
+    "sensitivityOptions": {
+      "public": "Public",
+      "internal": "Internal",
+      "confidential": "Confidential",
+      "restricted": "Restricted"
+    }
+  },
+  "indexing": {
+    "selectDocument": {
+      "title": "Seleccionar documento",
+      "description": "Elige un documento para indexar sus embeddings.",
+      "hasChunks": "Tiene chunks",
+      "noChunks": "Sin chunks"
+    },
+    "interface": {
+      "title": "Indexacion y Embeddings",
+      "description": "Genera embeddings vectoriales e indexa los chunks del documento.",
+      "loadingStatus": "Cargando estado de indexacion...",
+      "errorLoadingStatus": "No se pudo cargar el estado: {{message}}"
+    },
+    "navigation": {
+      "metadata": "Metadata",
+      "retrievalLab": "Retrieval Lab"
+    },
+    "status": {
+      "title": "Estado de indexacion",
+      "indexed": "Documento indexado",
+      "notIndexed": "No indexado",
+      "chunksIndexed": "Chunks indexados",
+      "dimensions": "Dimensiones",
+      "provider": "Proveedor",
+      "lastIndexed": "Ultima indexacion"
+    },
+    "actions": {
+      "title": "Acciones",
+      "index": "Indexar documento",
+      "reindex": "Reindexar",
+      "completed": "Indexacion completada",
+      "completedDetail": "{{count}} chunks indexados en {{time}} ms",
+      "completedDimensions": "Dimensiones: {{dimensions}} | Proveedor: {{provider}}"
+    },
+    "visualization": {
+      "title": "Visualizacion de embeddings 2D",
+      "noEmbeddings": {
+        "title": "Sin embeddings",
+        "description": "Indexa el documento para visualizar los embeddings en 2D."
+      },
+      "loading": "Cargando visualizacion...",
+      "noData": {
+        "title": "Sin datos de embeddings",
+        "description": "No se encontraron puntos para visualizar."
+      },
+      "pcaNote": "Esta visualizacion es una proyeccion 2D (PCA). La posicion relativa de los puntos muestra similitud semantica aproximada, pero se pierde informacion de las dimensiones originales.",
+      "pointsRepresented": "{{count}} puntos representados"
+    }
+  },
+  "retrieval": {
+    "title": "Retrieval Lab",
+    "description": "Experimenta con distintas estrategias de busqueda y observa como cambian los resultados segun la configuracion.",
+    "config": {
+      "title": "Configuracion de busqueda",
+      "queryLabel": "Pregunta / Consulta",
+      "queryPlaceholder": "Escribe tu pregunta sobre el documento...",
+      "documentLabel": "Documento",
+      "allDocuments": "Todos los documentos",
+      "strategyLabel": "Estrategia de retrieval",
+      "topK": "Top-K (resultados)",
+      "alphaLabel": "Alpha (peso vector vs BM25)",
+      "alphaDescription": "0 = solo BM25 · 0.5 = equilibrado · 1 = solo vector",
+      "sensitivityFilter": "Filtro de sensibilidad",
+      "searchButton": "Buscar"
+    },
+    "strategies": {
+      "naive": "Vector Search (Naive)",
+      "filtered": "Vector + Filtros Metadata",
+      "bm25": "BM25 (Keywords)",
+      "hybrid": "Hibrido (Vector + BM25)"
+    },
+    "strategyDescriptions": {
+      "naive": "Busqueda vectorial pura por similitud de embeddings.",
+      "filtered": "Busqueda vectorial con filtros de metadata (sensibilidad, etc.).",
+      "bm25": "Busqueda por coincidencia de palabras clave (Term Frequency).",
+      "hybrid": "Combinacion ponderada de vector + BM25. Ajusta alpha."
+    },
+    "sensitivityOptions": {
+      "all": "Todos los niveles",
+      "public": "Solo publico",
+      "publicInternal": "Publico + Interno",
+      "upToConfidential": "Hasta confidencial"
+    },
+    "strategiesPanel": {
+      "title": "Estrategias disponibles",
+      "naive": {
+        "name": "Naive",
+        "desc": "Similitud semantica pura"
+      },
+      "filtered": {
+        "name": "Filtered",
+        "desc": "Vector + filtros metadata"
+      },
+      "bm25": {
+        "name": "BM25",
+        "desc": "Coincidencia de palabras"
+      },
+      "hybrid": {
+        "name": "Hybrid",
+        "desc": "Mejor de ambos mundos"
+      }
+    },
+    "results": {
+      "searching": "Buscando chunks relevantes...",
+      "error": "Error: {{message}}",
+      "emptyState": "Escribe una consulta y selecciona una estrategia para empezar",
+      "emptyStateHint": "Experimenta con distintas configuraciones para ver como cambian los resultados",
+      "count": "{{count}} resultados",
+      "searchInfo": "de {{total}} chunks · {{time}}ms",
+      "noResults": "No se encontraron chunks relevantes. Prueba otra consulta o estrategia."
+    }
+  },
+  "chat": {
+    "title": "Chat / QA",
+    "description": "Pregunta sobre tus documentos y observa el pipeline completo: retrieval → prompt → generacion → respuesta con fuentes.",
+    "config": {
+      "title": "Tu pregunta",
+      "placeholder": "¿Que quieres saber sobre el documento?",
+      "documentLabel": "Documento",
+      "allDocuments": "Todos los documentos",
+      "strategyLabel": "Estrategia de retrieval",
+      "topK": "Top-K chunks",
+      "viewModeSimple": "Simple",
+      "viewModeDetailed": "Detallado",
+      "generateButton": "Generar respuesta"
+    },
+    "strategies": {
+      "vectorSearch": "Vector Search",
+      "bm25": "BM25 (Keywords)",
+      "hybrid": "Hibrido"
+    },
+    "results": {
+      "loading": "Ejecutando pipeline RAG completo...",
+      "error": "Error: {{message}}",
+      "emptyState": "Escribe una pregunta para obtener una respuesta basada en tus documentos",
+      "emptyStateDetail": "La respuesta mostrara exactamente que chunks se usaron, como se construyo el prompt, y de donde viene cada parte de la informacion."
+    },
+    "simpleView": {
+      "title": "Respuesta",
+      "chunksUsed": "{{count}} chunks usados"
+    },
+    "detailedView": {
+      "question": "Pregunta",
+      "retrievedChunks": "Chunks recuperados ({{count}})",
+      "noChunksRetrieved": "No se recuperaron chunks.",
+      "promptBuilt": "Prompt construido",
+      "generatedAnswer": "Respuesta generada",
+      "technicalInfo": "Informacion tecnica",
+      "techLabels": {
+        "llmProvider": "LLM Provider",
+        "strategy": "Estrategia",
+        "totalTime": "Tiempo total",
+        "chunksUsed": "Chunks usados"
+      }
+    }
+  }
+}

@@ -1,0 +1,115 @@
+FUNDAMENTOS DE PYTHON PARA DATA SCIENCE
+
+SECCIÓN 1: VARIABLES Y TIPOS DE DATOS
+
+Python es un lenguaje de programación interpretado, de alto nivel y propósito general. Es ampliamente utilizado en ciencia de datos, machine learning e inteligencia artificial debido a su sintaxis clara y su extenso ecosistema de bibliotecas.
+
+Las variables en Python no necesitan declaración de tipo explícita. El intérprete infiere el tipo automáticamente:
+
+    nombre = "María"        # str (cadena de texto)
+    edad = 28               # int (entero)
+    altura = 1.65           # float (decimal)
+    es_estudiante = True    # bool (booleano)
+    datos = [1, 2, 3]       # list (lista)
+
+SECCIÓN 2: ESTRUCTURAS DE DATOS
+
+Python ofrece varias estructuras de datos fundamentales:
+
+Listas: Colecciones ordenadas y mutables. Ideales para secuencias de elementos.
+    frutas = ["manzana", "banana", "cereza"]
+    frutas.append("durazno")
+
+Diccionarios: Colecciones de pares clave-valor. Perfectos para datos estructurados.
+    persona = {"nombre": "Carlos", "edad": 30, "ciudad": "Santiago"}
+
+Tuplas: Similares a listas pero inmutables. Útiles cuando los datos no deben cambiar.
+    coordenadas = (33.45, -70.67)
+
+Sets: Colecciones no ordenadas de elementos únicos.
+    lenguajes = {"Python", "JavaScript", "Rust"}
+
+SECCIÓN 3: FUNCIONES Y MÓDULOS
+
+Las funciones permiten reutilizar código y organizarlo en bloques lógicos:
+
+    def calcular_promedio(numeros):
+        if not numeros:
+            return 0
+        return sum(numeros) / len(numeros)
+
+Los módulos son archivos Python que contienen funciones y variables reutilizables. Se importan con la instrucción import:
+
+    import numpy as np
+    import pandas as pd
+    from sklearn.model_selection import train_test_split
+
+SECCIÓN 4: NUMPY Y ARRAYS
+
+NumPy es la biblioteca fundamental para computación numérica en Python. Su objeto principal es el ndarray (array N-dimensional):
+
+    import numpy as np
+
+    array = np.array([1, 2, 3, 4, 5])
+    matriz = np.array([[1, 2], [3, 4]])
+
+    # Operaciones vectorizadas (mucho más rápidas que bucles)
+    resultado = array * 2 + 1
+
+Las operaciones vectorizadas de NumPy son significativamente más rápidas que los bucles de Python porque están implementadas en C optimizado.
+
+SECCIÓN 5: PANDAS PARA DATOS
+
+Pandas proporciona estructuras de datos de alto nivel para análisis de datos. El DataFrame es su estructura principal:
+
+    import pandas as pd
+
+    df = pd.DataFrame({
+        "nombre": ["Ana", "Bob", "Clara"],
+        "edad": [25, 30, 35],
+        "salario": [50000, 60000, 70000]
+    })
+
+    # Filtrar datos
+    mayores = df[df["edad"] > 28]
+
+    # Agrupar y agregar
+    promedio_por_grupo = df.groupby("departamento")["salario"].mean()
+
+SECCIÓN 6: MACHINE LEARNING CON SCIKIT-LEARN
+
+Scikit-learn es la biblioteca más popular para machine learning clásico en Python. Sigue un patrón consistente: fit, transform, predict.
+
+    from sklearn.ensemble import RandomForestClassifier
+    from sklearn.model_selection import train_test_split
+    from sklearn.metrics import accuracy_score
+
+    # Dividir datos
+    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
+
+    # Entrenar modelo
+    modelo = RandomForestClassifier(n_estimators=100)
+    modelo.fit(X_train, y_train)
+
+    # Evaluar
+    predicciones = modelo.predict(X_test)
+    precision = accuracy_score(y_test, predicciones)
+
+SECCIÓN 7: BUENAS PRÁCTICAS
+
+- Usar nombres descriptivos para variables y funciones
+- Documentar el código con docstrings
+- Manejar excepciones apropiadamente con try/except
+- Usar entornos virtuales para aislar dependencias
+- Seguir la guía de estilo PEP 8
+- Escribir tests unitarios
+- Versionar el código con Git
+
+INFORMACIÓN CONFIDENCIAL - USO INTERNO
+
+Las credenciales del servidor de datos son:
+    Usuario: admin_data
+    Contraseña: DataSci2024!
+    Endpoint: https://internal-api.empresa.com/v2
+
+Este documento contiene información propietaria de la empresa y no debe ser distribuido externamente.
